@@ -1,5 +1,8 @@
 module.exports = {
   images: {
-    domains: ["images.ctfassets.net", "i.scdn.co"],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.ctfassets.net" },
+      { protocol: "https", hostname: "i.scdn.co" },
+    ],
   },
 };

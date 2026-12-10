@@ -4,7 +4,6 @@ import ContentfulApi from "@utils/ContentfulApi";
 import RichTextPageContent from "@components/RichTextPageContent";
 import MainLayout from "@layouts/main";
 import RecentPostList from "@components/RecentPostList";
-import HeroBanner from "@components/HeroBanner";
 import ContentWrapper from "@components/ContentWrapper";
 import PageContentWrapper from "@components/PageContentWrapper";
 
@@ -26,9 +25,6 @@ export default function Home(props) {
           url={Config.pageMeta.home.url}
         />
 
-        {pageContent && pageContent.heroBanner !== null && (
-          <HeroBanner data={pageContent.heroBanner} />
-        )}
 
         <ContentWrapper>
           {pageContent && pageContent.body && (

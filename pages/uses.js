@@ -3,7 +3,6 @@ import PageMeta from "@components/PageMeta";
 import ContentfulApi from "@utils/ContentfulApi";
 import RichTextPageContent from "@components/RichTextPageContent";
 import MainLayout from "@layouts/main";
-import HeroBanner from "@components/HeroBanner";
 import PageContentWrapper from "@components/PageContentWrapper";
 import UsesEntry from "@components/UsesEntry";
 
@@ -25,9 +24,6 @@ export default function Uses(props) {
           url={Config.pageMeta.home.url}
         />
 
-        {pageContent && pageContent.heroBanner !== null && (
-          <HeroBanner data={pageContent.heroBanner} />
-        )}
        
           {pageContent && pageContent.body && (
             <PageContentWrapper>

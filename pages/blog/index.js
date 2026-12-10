@@ -6,7 +6,6 @@ import RichTextPageContent from "@components/RichTextPageContent";
 import MainLayout from "@layouts/main";
 import ContentWrapper from "@components/ContentWrapper";
 import PageContentWrapper from "@components/PageContentWrapper";
-import HeroBanner from "@components/HeroBanner";
 
 export default function BlogIndex(props) {
   const {
@@ -34,9 +33,6 @@ export default function BlogIndex(props) {
         url={Config.pageMeta.blogIndex.url}
       />
 
-      {pageContent.heroBanner !== null && (
-        <HeroBanner data={pageContent.heroBanner} />
-      )}
 
       <ContentWrapper>
         {pageContent.body && (
