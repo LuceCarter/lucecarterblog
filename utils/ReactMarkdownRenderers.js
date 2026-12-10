@@ -7,20 +7,29 @@ import TypographyStyles from "@styles/Typography.module.css";
  * This function is used to render markdown fields consistently across
  * the application, applying appropriate typography styles and markup.
  *
+ * Keys are HTML tag names (react-markdown v6+).
+ *
  */
 
-export default function ReactMarkdownRenderers(markdown) {
+export default function ReactMarkdownRenderers() {
+  const heading = ({ children }) => (
+    <h3 className={TypographyStyles.heading__h3}>{children}</h3>
+  );
+
   return {
-    heading: ({ children }) => (
-      <h3 className={TypographyStyles.heading__h3}>{children}</h3>
-    ),
+    h1: heading,
+    h2: heading,
+    h3: heading,
+    h4: heading,
+    h5: heading,
+    h6: heading,
     strong: ({ children }) => (
       <span className={TypographyStyles.bodyCopy__bold}>{children}</span>
     ),
-    paragraph: ({ children }) => (
+    p: ({ children }) => (
       <p className={TypographyStyles.bodyCopy}>{children}</p>
     ),
-    link: ({ children, href }) => (
+    a: ({ children, href }) => (
       <a
         href={href}
         target="_blank"

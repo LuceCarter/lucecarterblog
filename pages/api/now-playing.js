@@ -3,11 +3,17 @@ import { getNowPlaying } from '../../lib/spotify';
 export default async (_, res) => {
   const response = await getNowPlaying();
 
-  if (response.status === 204 || response.status > 400) {
+  if (response.status === 204 || response.status >= 400) {
     return res.status(200).json({ isPlaying: false });
   }
 
   const song = await response.json();
+
+  // item is null for ads/unknown content and not a track for podcast episodes
+  if (!song.item || song.currently_playing_type !== 'track') {
+    return res.status(200).json({ isPlaying: false });
+  }
+
   const isPlaying = song.is_playing;
   const title = song.item.name;
   const artist = song.item.artists.map((_artist) => _artist.name).join(', ');

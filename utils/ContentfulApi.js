@@ -47,20 +47,6 @@ export default class ContentfulApi {
           sys {
             id
           }
-          heroBanner {
-            headline
-            subHeading
-            internalLink
-            externalLink
-            ctaText
-            image {
-              url
-              title
-              description
-              width
-              height
-            }
-          }
           title
           description
           slug
@@ -570,9 +556,20 @@ export default class ContentfulApi {
         response.json(),
       );
 
+      if (data.errors) {
+        throw new Error(
+          "Contentful GraphQL errors: " +
+            data.errors.map((e) => e.message).join("; "),
+        );
+      }
+
       return data;
     } catch (error) {
-      throw new Error("Could not fetch data from Contentful!");
+      throw new Error(
+        error.message.startsWith("Contentful GraphQL")
+          ? error.message
+          : "Could not fetch data from Contentful!",
+      );
     }
   }
 }
